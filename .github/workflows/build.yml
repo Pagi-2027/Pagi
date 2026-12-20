@@ -16,16 +16,7 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: cp lib/main.dart /tmp/pagi_main.dart
-      - run: flutter create . --project-name pagi --org com.pagi.app --platforms android
-      - run: cp /tmp/pagi_main.dart lib/main.dart
-      - run: flutter pub add video_player
-      - run: |
-          keytool -genkey -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass 123456 -keypass 123456 -dname "CN=Pagi, OU=Pagi, O=Pagi, L=Mwanza, ST=Mwanza, C=TZ"
-          echo "storePassword=123456" > android/key.properties
-          echo "keyPassword=123456" >> android/key.properties
-          echo "keyAlias=upload" >> android/key.properties
-          echo "storeFile=upload-keystore.jks" >> android/key.properties
+      - run: flutter pub get
       - run: flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with:
