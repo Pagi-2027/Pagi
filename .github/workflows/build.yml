@@ -20,5 +20,5 @@ jobs:
       - run: flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with:
-          name: pagi-aab
+          name: pagi-aab 
           path: build/app/outputs/bundle/release/app-release.aab
